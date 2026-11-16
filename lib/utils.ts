@@ -7,7 +7,7 @@ export const baseUrl = configuredSiteUrl
   ? configuredSiteUrl.replace(/\/$/, "")
   : vercelProductionUrl
     ? `https://${vercelProductionUrl}`
-    : "https://portfolio.malim.online";
+    : "https://it.swisspro.site";
 
 export const createUrl = (
   pathname: string,

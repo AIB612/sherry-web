@@ -2,7 +2,6 @@ import { baseUrl } from "lib/utils";
 import { MetadataRoute } from "next";
 import { portfolioItems } from "lib/portfolio-data";
 import { productDetails } from "lib/product-details";
-import { categories } from "lib/search-data";
 
 export const dynamic = "force-static";
 
@@ -26,16 +25,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const productRoutes = productDetails.map((product) => ({
-    url: `${baseUrl}/product/${product.id}`,
+    url: `${baseUrl}/product/${product.id}/`,
     lastModified: new Date().toISOString(),
   }));
 
-  const collectionRoutes = categories
-    .filter((c) => Boolean(c.id))
-    .map((category) => ({
-      url: `${baseUrl}/search/${category.id}`,
-      lastModified: new Date().toISOString(),
-    }));
-
-  return [...routesMap, ...workRoutes, ...productRoutes, ...collectionRoutes];
+  // /search/* pages are not part of the static export (they 404), so they are not listed.
+  return [...routesMap, ...workRoutes, ...productRoutes];
 }

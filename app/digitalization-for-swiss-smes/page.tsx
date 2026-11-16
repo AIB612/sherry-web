@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: {
-    canonical: "/digitalization-for-swiss-smes",
+    canonical: "/digitalization-for-swiss-smes.html",
     languages: {
       "en-US": "/digitalization-for-swiss-smes",
       "de-CH": "/digitalization-for-swiss-smes",
