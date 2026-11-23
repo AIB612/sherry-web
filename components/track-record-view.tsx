@@ -30,8 +30,41 @@ interface CaseItem {
 
 const cases: CaseItem[] = [
   {
-    id: "malim-mobility",
+    id: "pod-ai",
     no: "01",
+    title: "Pod.AI",
+    subtitle: "Agentic Commerce AI Agent for Retail & E-Commerce",
+    category: "SWISS PROJECTS",
+    role: "Founder & Developer",
+    year: "2026 – Present",
+    location: "Switzerland",
+    tags: ["Agentic Commerce", "AI Agent", "E-Commerce"],
+    thumbnailBg: "from-stone-800 to-stone-950",
+    image: "/images/work/PodAI.png",
+    detailImage1: "/images/work/podai1.png",
+    detailImage2: "/images/work/podai2.png",
+    isFullWidth: true,
+    previewUrl: "",
+    videoUrl: "",
+    teamSize: "1",
+    duration: "Ongoing",
+    context:
+      "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets. Live at https://podai.swisspro.site/",
+    execution: {
+      architecture:
+        "Designed and built a cross-platform Agentic Commerce agent that connects to retail and e-commerce stores, including Shopify and WooCommerce. The agent recommends real catalogue products, adds them to the cart, and assists with checkout, order tracking and support tickets.",
+      compliance:
+        "Designed and built a cross-platform Agentic Commerce agent that connects to retail and e-commerce stores, including Shopify and WooCommerce. The agent recommends real catalogue products, adds them to the cart, and assists with checkout, order tracking and support tickets.",
+      leadership:
+        "Launched the Pod.AI website and in-shop agent experience for merchants and shoppers, with live product recommendations and store integrations.",
+    },
+    highlight:
+      "A cross-platform <strong>Agentic Commerce</strong> AI agent for retail and e-commerce — product recommendations, cart and checkout help, order tracking and support tickets.",
+  },
+
+  {
+    id: "malim-mobility",
+    no: "02",
     title: "Malim Mobility Website",
     subtitle: "EV Subsidy Tracker & Consulting Platform",
     category: "SWISS PROJECTS",
@@ -63,7 +96,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "hampelmann",
-    no: "02",
+    no: "03",
     title: "Hampelmann Shopify",
     subtitle: "Sustainable Kids Toy E-Commerce Platform",
     category: "SWISS PROJECTS",
@@ -95,7 +128,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "anjun-express",
-    no: "03",
+    no: "04",
     title: "Anjun Express",
     subtitle: "Brazil Cross-Border Logistics System",
     category: "E-COMMERCE & LOGISTICS",
@@ -127,7 +160,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "oppo-mobile",
-    no: "04",
+    no: "05",
     title: "OPPO Mobile",
     subtitle: "IT Product Consulting & Analysis",
     category: "IT PRODUCT CONSULTING",
@@ -159,7 +192,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "lazada-ued",
-    no: "05",
+    no: "06",
     title: "Lazada Seller Center",
     subtitle: "Operating Center & Seller CRM System",
     category: "E-COMMERCE & LOGISTICS",
@@ -191,7 +224,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "jelly-erp",
-    no: "06",
+    no: "07",
     title: "Jelly ERP",
     subtitle: "Private Domain Operations & Customer Growth Management System",
     category: "E-COMMERCE & LOGISTICS",
@@ -227,7 +260,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "tcl-smart-home",
-    no: "07",
+    no: "08",
     title: "TCL Smart Home App",
     subtitle: "White Goods Management & IoT Connectivity Platform",
     category: "END-TO-END PROJECTS",
@@ -259,7 +292,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "weiyun",
-    no: "08",
+    no: "09",
     title: "WeiYun Agricultural Software",
     subtitle: "Smart Farming IoT Platform",
     category: "END-TO-END PROJECTS",
@@ -291,7 +324,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "bafan",
-    no: "09",
+    no: "10",
     title: "BaFan O2O",
     subtitle: "Restaurant Management System",
     category: "END-TO-END PROJECTS",
@@ -323,7 +356,7 @@ const cases: CaseItem[] = [
   },
   {
     id: "master-wan",
-    no: "10",
+    no: "11",
     title: "Master Wan × IKEA O2O",
     subtitle: "Home Repair & Installation Platform",
     category: "END-TO-END PROJECTS",

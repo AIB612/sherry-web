@@ -21,8 +21,25 @@ interface TrackItem {
 
 const trackItems: TrackItem[] = [
   {
-    id: "malim-mobility",
+    id: "pod-ai",
     no: "01",
+    title: "Pod.AI",
+    subtitle: "Agentic Commerce AI Agent for Retail & E-Commerce",
+    year: "2026 – Present",
+    category: "SWISS PROJECTS",
+    thumbnailBg: "from-stone-800/40 to-stone-950",
+    image: "/images/work/PodAI.png",
+    isFullWidth: true,
+    tags: ["Agentic Commerce", "AI Agent", "E-Commerce"],
+    description: [
+      "Built a cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores.",
+      "The agent recommends real products, adds items to the cart, and helps with checkout, order tracking and support tickets. Live at https://podai.swisspro.site/",
+    ],
+  },
+
+  {
+    id: "malim-mobility",
+    no: "02",
     title: "Malim Mobility Website",
     subtitle: "EV Subsidy Tracker & Consulting Platform",
     year: "Jun 2025 – Present",
@@ -38,7 +55,7 @@ const trackItems: TrackItem[] = [
   },
   {
     id: "hampelmann",
-    no: "02",
+    no: "03",
     title: "Hampelmann",
     subtitle: "Sustainable Children's Toys Platform",
     year: "Mar 2024 – Mar 2025",
@@ -53,7 +70,7 @@ const trackItems: TrackItem[] = [
   },
   {
     id: "anjun-express",
-    no: "03",
+    no: "04",
     title: "Anjun Express",
     subtitle: "Brazil Logistics System",
     year: "Mar 2022 – Jan 2023",
@@ -68,7 +85,7 @@ const trackItems: TrackItem[] = [
   },
   {
     id: "oppo-mobile",
-    no: "04",
+    no: "05",
     title: "OPPO Mobile",
     subtitle: "IT Product Consulting & Analysis",
     year: "Sep 2021 – Mar 2022",
@@ -84,7 +101,7 @@ const trackItems: TrackItem[] = [
   },
   {
     id: "lazada",
-    no: "05",
+    no: "06",
     title: "Lazada Seller Center",
     subtitle: "UED Design System & Operating Center",
     year: "Sep 2016 – Mar 2020",
@@ -97,7 +114,7 @@ const trackItems: TrackItem[] = [
   },
   {
     id: "rucy",
-    no: "06",
+    no: "07",
     title: "Rucy",
     subtitle: "Korean Fashion E-Commerce App",
     year: "Jul 2019 – Mar 2020",
@@ -113,7 +130,7 @@ const trackItems: TrackItem[] = [
 
   {
     id: "tcl-smart-home",
-    no: "07",
+    no: "08",
     title: "TCL Smart Home App",
     subtitle: "IoT UX & Hardware-Software Integration",
     year: "Mar 2020 – Sep 2022",
@@ -129,7 +146,7 @@ const trackItems: TrackItem[] = [
   },
   {
     id: "weiyun-agri",
-    no: "08",
+    no: "09",
     title: "WeiYun Agricultural Software",
     subtitle: "Smart Planting Control System",
     year: "Jan 2018 – Jun 2019",
@@ -144,7 +161,7 @@ const trackItems: TrackItem[] = [
   },
   {
     id: "bafan",
-    no: "09",
+    no: "10",
     title: "BaFan O2O",
     subtitle: "Restaurant Management System",
     year: "2021",
@@ -159,7 +176,7 @@ const trackItems: TrackItem[] = [
   },
   {
     id: "master-wan",
-    no: "10",
+    no: "11",
     title: "Master Wan × IKEA O2O",
     subtitle: "Home Repair & Installation Platform",
     year: "Jan 2018 – Jun 2019",

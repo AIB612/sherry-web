@@ -392,8 +392,8 @@ const projectPreviewMap: Record<
     href: "/all-work.html?category=SWISS%20PROJECTS",
   },
   "2026": {
-    title: "Malim Mobility Website",
-    image: "/images/work/Malim.png",
+    title: "Pod.AI",
+    image: "/images/work/PodAI.png",
     href: "/all-work.html?category=SWISS%20PROJECTS",
   },
 };
@@ -401,8 +401,36 @@ const projectPreviewMap: Record<
 // 完整的项目数据（用于弹窗）
 const fullProjectData: CaseItem[] = [
   {
-    id: "malim-mobility",
+    id: "pod-ai",
     no: "01",
+    title: "Pod.AI",
+    subtitle: "Agentic Commerce AI Agent for Retail & E-Commerce",
+    category: "SWISS PROJECTS",
+    role: "Founder & Developer",
+    year: "2026 – Present",
+    location: "Switzerland",
+    tags: ["Agentic Commerce", "AI Agent", "E-Commerce"],
+    thumbnailBg: "from-stone-800 to-stone-950",
+    image: "/images/work/PodAI.png",
+    detailImage1: "/images/work/podai1.png",
+    detailImage2: "/images/work/podai2.png",
+    isFullWidth: true,
+    previewUrl: "",
+    videoUrl: "",
+    teamSize: "1",
+    duration: "Ongoing",
+    context: "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets. Live at https://podai.swisspro.site/",
+    execution: {
+      architecture: "Designed and built a cross-platform Agentic Commerce agent that connects to retail and e-commerce stores, including Shopify and WooCommerce. The agent recommends real catalogue products, adds them to the cart, and assists with checkout, order tracking and support tickets.",
+      compliance: "Designed and built a cross-platform Agentic Commerce agent that connects to retail and e-commerce stores, including Shopify and WooCommerce. The agent recommends real catalogue products, adds them to the cart, and assists with checkout, order tracking and support tickets.",
+      leadership: "Launched the Pod.AI website and in-shop agent experience for merchants and shoppers, with live product recommendations and store integrations.",
+    },
+    highlight: "A cross-platform <strong>Agentic Commerce</strong> AI agent for retail and e-commerce — product recommendations, cart and checkout help, order tracking and support tickets.",
+  },
+
+  {
+    id: "malim-mobility",
+    no: "02",
     title: "Malim Mobility Website",
     subtitle: "EV Subsidy Tracker & Consulting Platform",
     category: "SWISS PROJECTS",
@@ -429,7 +457,7 @@ const fullProjectData: CaseItem[] = [
   },
   {
     id: "hampelmann",
-    no: "02",
+    no: "03",
     title: "Hampelmann Shopify",
     subtitle: "Sustainable Kids Toy E-Commerce Platform",
     category: "SWISS PROJECTS",
@@ -456,7 +484,7 @@ const fullProjectData: CaseItem[] = [
   },
   {
     id: "anjun-express",
-    no: "03",
+    no: "04",
     title: "Anjun Express",
     subtitle: "Brazil Cross-Border Logistics System",
     category: "E-COMMERCE & LOGISTICS",
@@ -483,7 +511,7 @@ const fullProjectData: CaseItem[] = [
   },
   {
     id: "oppo-mobile",
-    no: "04",
+    no: "05",
     title: "OPPO Mobile",
     subtitle: "IT Product Consulting & Analysis",
     category: "IT PRODUCT CONSULTING",
@@ -512,6 +540,20 @@ const fullProjectData: CaseItem[] = [
 
 // 代表项目
 const featuredProjects = [
+  {
+    id: "pod-ai",
+    title: "Pod.AI",
+    desc: "Agentic Commerce AI Agent for Retail & E-Commerce",
+    type: "SWISS PROJECTS",
+    role: "Founder & Developer",
+    year: "2026 – Present",
+    location: "Switzerland",
+    tags: ["Agentic Commerce", "AI Agent", "E-Commerce"],
+    image: "/images/work/PodAI.png",
+    context: "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets. Live at https://podai.swisspro.site/",
+    highlight: "A cross-platform Agentic Commerce AI agent for retail and e-commerce — product recommendations, cart and checkout help, order tracking and support tickets.",
+  },
+
   {
     id: "malim-mobility",
     title: "Malim Mobility Website",
