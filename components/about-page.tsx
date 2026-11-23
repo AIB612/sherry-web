@@ -34,6 +34,7 @@ interface CaseItem {
   context: string;
   execution: { architecture: string; compliance: string; leadership: string };
   highlight: string;
+  liveUrl?: string;
 }
 
 const sections = [
@@ -419,7 +420,8 @@ const fullProjectData: CaseItem[] = [
     videoUrl: "",
     teamSize: "1",
     duration: "Ongoing",
-    context: "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets. Live at https://podai.swisspro.site/",
+    liveUrl: "https://podai.swisspro.site/",
+    context: "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets.",
     execution: {
       architecture: "Designed and built a cross-platform Agentic Commerce agent that connects to retail and e-commerce stores, including Shopify and WooCommerce. The agent recommends real catalogue products, adds them to the cart, and assists with checkout, order tracking and support tickets.",
       compliance: "Designed and built a cross-platform Agentic Commerce agent that connects to retail and e-commerce stores, including Shopify and WooCommerce. The agent recommends real catalogue products, adds them to the cart, and assists with checkout, order tracking and support tickets.",
@@ -550,7 +552,8 @@ const featuredProjects = [
     location: "Switzerland",
     tags: ["Agentic Commerce", "AI Agent", "E-Commerce"],
     image: "/images/work/PodAI.png",
-    context: "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets. Live at https://podai.swisspro.site/",
+    liveUrl: "https://podai.swisspro.site/",
+    context: "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets.",
     highlight: "A cross-platform Agentic Commerce AI agent for retail and e-commerce — product recommendations, cart and checkout help, order tracking and support tickets.",
   },
 
@@ -681,6 +684,18 @@ function DetailModal({
                 {item.year}
               </span>
             </div>
+            {item.liveUrl && (
+              <a
+                href={item.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1 mt-4 text-sm font-medium text-black hover:gap-2 transition-all"
+              >
+                Visit live site
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
 
           <div className="px-6 md:px-10 mb-8 md:mb-10">
@@ -1645,6 +1660,18 @@ export default function AboutPage() {
                   <p className="text-sm text-neutral-500 mt-1">
                     {project.desc}
                   </p>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 mt-2 text-sm font-medium text-black hover:gap-2 transition-all"
+                    >
+                      Visit live site
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </div>
                 <span className="text-[10px] tracking-[0.2em] text-neutral-400 shrink-0 ml-4">
                   {project.type}

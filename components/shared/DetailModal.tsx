@@ -25,6 +25,7 @@ interface CaseItem {
   context: string;
   execution: { architecture: string; compliance: string; leadership: string };
   highlight: string;
+  liveUrl?: string;
 }
 
 export function DetailModal({

@@ -37,3 +37,6 @@ export const TAGS = {
 export const HIDDEN_PRODUCT_TAG = "nextjs-frontend-hidden";
 export const DEFAULT_OPTION = "Default Title";
 export const SHOPIFY_GRAPHQL_API_ENDPOINT = "/api/2023-01/graphql.json";
+
+// Set to true to show the Software.it link in the top-right header again.
+export const SHOW_SOFTWARE_IT_NAV_LINK = false;

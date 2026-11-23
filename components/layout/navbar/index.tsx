@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import MobileMenu from "./mobile-menu";
 import { Menu } from "lib/shopify/types";
+import { SHOW_SOFTWARE_IT_NAV_LINK } from "lib/constants";
 
 const defaultMenu: Menu[] = [
   { title: "About", path: "/" },
@@ -71,7 +72,8 @@ function NavbarContent() {
               <MobileMenu menu={menu} />
             </Suspense>
           </div>
-          {/* Software.it Link */}
+          {/* Software.it Link — hidden for now; set SHOW_SOFTWARE_IT_NAV_LINK to true to show it again. */}
+          {SHOW_SOFTWARE_IT_NAV_LINK && (
           <Link
             href="https://software.it"
             target="_blank"
@@ -95,6 +97,7 @@ function NavbarContent() {
               <line x1="10" y1="14" x2="21" y2="3" />
             </svg>
           </Link>
+          )}
           {/* GitHub */}
           <Link
             href="https://github.com/AIB612"

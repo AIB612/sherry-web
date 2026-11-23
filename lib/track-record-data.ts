@@ -22,6 +22,7 @@ export interface TrackRecordCase {
   context: string;
   execution: { architecture: string; compliance: string; leadership: string };
   highlight: string;
+  liveUrl?: string;
 }
 
 export const trackRecordCases: TrackRecordCase[] = [
@@ -44,8 +45,9 @@ export const trackRecordCases: TrackRecordCase[] = [
     videoUrl: "",
     teamSize: "1",
     duration: "Ongoing",
+    liveUrl: "https://podai.swisspro.site/",
     context:
-      "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets. Live at https://podai.swisspro.site/",
+      "A cross-platform Agentic Commerce AI agent for retail and e-commerce, including Shopify, WooCommerce and other stores. It recommends real products, adds items to the cart, helps with checkout, tracks orders and opens support tickets.",
     execution: {
       architecture:
         "Designed and built a cross-platform Agentic Commerce agent that connects to retail and e-commerce stores, including Shopify and WooCommerce. The agent recommends real catalogue products, adds them to the cart, and assists with checkout, order tracking and support tickets.",
