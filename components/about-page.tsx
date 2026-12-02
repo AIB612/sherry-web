@@ -1082,10 +1082,10 @@ export default function AboutPage() {
               </div>
               <div className="flex flex-col gap-2 mb-5 text-sm text-neutral-500">
                 <a
-                  href="mailto:Sherryxuex@gmail.com"
+                  href="mailto:Sherrybranny@Gmail.com"
                   className="hover:text-black transition-colors"
                 >
-                  Sherryxuex@gmail.com
+                  Sherrybranny@Gmail.com
                 </a>
               </div>
             </motion.div>
@@ -1275,10 +1275,10 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col gap-2 mb-6 text-sm text-neutral-500">
               <a
-                href="mailto:Sherryxuex@gmail.com"
+                href="mailto:Sherrybranny@Gmail.com"
                 className="hover:text-black transition-colors"
               >
-                Sherryxuex@gmail.com
+                Sherrybranny@Gmail.com
               </a>
             </div>
           </motion.div>
@@ -1879,7 +1879,7 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href="mailto:Sherryxuex@gmail.com"
+                href="mailto:Sherrybranny@Gmail.com"
                 className="inline-block px-6 py-3 bg-black text-white text-sm tracking-wider hover:bg-neutral-800 transition-colors text-center"
               >
                 SEND EMAIL
