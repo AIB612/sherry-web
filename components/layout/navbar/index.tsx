@@ -122,7 +122,7 @@ function NavbarContent() {
           </Link>
           {/* LinkedIn */}
           <Link
-            href="https://ch.linkedin.com/in/princessbranny"
+            href="https://ch.linkedin.com/in/chenxuebranny"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden md:inline-flex text-neutral-500 hover:text-black dark:hover:text-white transition-colors"

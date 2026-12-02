@@ -32,7 +32,7 @@ export default async function Footer() {
               </svg>
             </Link>
             <Link
-              href="https://ch.linkedin.com/in/princessbranny"
+              href="https://ch.linkedin.com/in/chenxuebranny"
               target="_blank"
               rel="noopener noreferrer"
               className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
@@ -94,7 +94,7 @@ export default async function Footer() {
               </svg>
             </Link>
             <Link
-              href="https://ch.linkedin.com/in/princessbranny"
+              href="https://ch.linkedin.com/in/chenxuebranny"
               target="_blank"
               rel="noopener noreferrer"
               className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
