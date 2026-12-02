@@ -32,7 +32,7 @@ export default async function Footer() {
               </svg>
             </Link>
             <Link
-              href="https://ch.linkedin.com/in/princessbranny"
+              href="https://ch.linkedin.com/in/chenxuebranny"
               target="_blank"
               rel="noopener noreferrer"
               className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
@@ -65,10 +65,10 @@ export default async function Footer() {
           <div className="text-center">
             Contact:{" "}
             <a
-              href="mailto:Sherryxuex@gmail.com"
+              href="mailto:Sherrybranny@Gmail.com"
               className="hover:text-black dark:hover:text-white transition-colors"
             >
-              Sherryxuex@gmail.com
+              Sherrybranny@Gmail.com
             </a>
           </div>
           <div className="flex items-center gap-6">
@@ -94,7 +94,7 @@ export default async function Footer() {
               </svg>
             </Link>
             <Link
-              href="https://ch.linkedin.com/in/princessbranny"
+              href="https://ch.linkedin.com/in/chenxuebranny"
               target="_blank"
               rel="noopener noreferrer"
               className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
