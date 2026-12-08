@@ -38,15 +38,16 @@ jobs:
           SHOPIFY_STOREFRONT_ACCESS_TOKEN: "123456"
         run: pnpm build
 
-      # basic-ftp uploads by absolute path. FTP-Deploy-Action 553'd on
-      # _next/static/chunks/*.css after ensureDir left the session in another
-      # folder, and lftp's mirror target did not update the document root.
+      # deploy@it.swisspro.site is chrooted at the document root, so the
+      # directory after login is / and that is what the site serves.
+      # FTP_REMOTE_DIR is a workflow env value, not a secret. The script
+      # uploads only after an HTTP probe from that directory is served.
       - name: 通过 FTPS 部署 (Bereitstellung über FTPS)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_REMOTE_DIR: /it.swisspro.site
+          FTP_REMOTE_DIR: /
         run: |
           set -euo pipefail
           npm install --prefix /tmp/ftps-deploy basic-ftp@5
