@@ -55,8 +55,11 @@ const client = new Client(60_000);
 client.ftp.verbose = false;
 const stamp = Date.now().toString();
 
-function interesting(name) {
-  return /swisspro/i.test(name) || /it/i.test(name);
+function normalizeDir(value) {
+  const trimmed = String(value ?? "").trim();
+  if (trimmed === "" || trimmed === "." || trimmed === "./") return "/";
+  if (trimmed === "/") return "/";
+  return trimmed.replace(/\/+$/, "") || "/";
 }
 
 async function httpProbe(fileName, stampBody) {
@@ -105,73 +108,42 @@ try {
     console.log("index.html: not in this listing");
   }
 
-  const dirNames = listing.filter((item) => item.isDirectory).map((item) => item.name);
-  const attempts = [];
-  const pushAttempt = (label, target) => {
-    if (!attempts.some((item) => item.target === target)) attempts.push({ label, target });
-  };
-  pushAttempt("absolute", "/it.swisspro.site");
-  pushAttempt("relative", "it.swisspro.site");
-  pushAttempt("dot-relative", "./it.swisspro.site");
-  for (const name of dirNames.filter(interesting)) pushAttempt(`listed:${name}`, name);
-  for (const name of ["public_html", "domains", "www"]) {
-    if (names.includes(name)) pushAttempt(`listed:${name}`, name);
-  }
+  const configuredDir = normalizeDir(process.env.FTP_REMOTE_DIR ?? "/");
+  const targetIsLogin = configuredDir === "/" || configuredDir === loginDir;
+  console.log(`FTP_REMOTE_DIR=${configuredDir} login=${loginDir} useLogin=${targetIsLogin}`);
 
   const probeLocal = "/tmp/zz-docroot-probe.txt";
   await writeFile(probeLocal, stamp);
   let docroot = null;
-  const errors = [];
-
-  for (const attempt of attempts) {
-    const back = await client.pwd();
+  const back = await client.pwd();
+  const fileName = `zz-probe-${stamp}.txt`;
+  try {
+    await client.cd(targetIsLogin ? loginDir : configuredDir);
+    const entered = (await client.pwd()).replace(/\/$/, "") || "/";
+    await client.uploadFrom(probeLocal, fileName);
+    const probed = await httpProbe(fileName, stamp);
+    console.log(`entered ${entered}; probe ${probed.url} status=${probed.status} match=${probed.match}`);
     try {
-      await client.cd(attempt.target);
-      const entered = (await client.pwd()).replace(/\/$/, "") || "/";
-      const fileName = `zz-probe-${stamp}.txt`;
-      await client.uploadFrom(probeLocal, fileName);
-      const probed = await httpProbe(fileName, stamp);
-      console.log(`entered ${attempt.label} -> ${entered}; probe ${probed.url} status=${probed.status} match=${probed.match}`);
-      let hasGa = false;
-      try {
-        const localIndex = `/tmp/remote-index-${stamp}.html`;
-        await client.downloadTo(localIndex, "index.html");
-        const buf = await readFile(localIndex);
-        hasGa = buf.includes("G-B2L8Q2SY2P");
-        console.log(`index in ${entered}: bytes=${buf.length} ga=${hasGa} sha=${createHash("sha256").update(buf).digest("hex").slice(0, 12)}`);
-      } catch (error) {
-        console.log(`index in ${entered}: ${error.message}`);
-      }
-      if (probed.match && !docroot) docroot = entered;
-      await client.cd(back);
+      const localIndex = `/tmp/remote-index-${stamp}.html`;
+      await client.downloadTo(localIndex, "index.html");
+      const buf = await readFile(localIndex);
+      const hasGa = buf.includes("G-B2L8Q2SY2P");
+      console.log(`index in ${entered}: bytes=${buf.length} ga=${hasGa} sha=${createHash("sha256").update(buf).digest("hex").slice(0, 12)}`);
     } catch (error) {
-      const message = `${attempt.label} ${attempt.target}: ${error.message}`;
-      errors.push(message);
-      console.log(`cd failed ${message}`);
-      try { await client.cd(back); } catch { /* stay */ }
+      console.log(`index in ${entered}: ${error.message}`);
     }
-  }
-
-  // The login directory may be the document root even when /it.swisspro.site
-  // is not a child. Confirm with a probe file LiteSpeed can serve.
-  if (!docroot) {
-    const back = await client.pwd();
-    try {
-      await client.cd(loginDir);
-      const fileName = `zz-probe-${stamp}-login.txt`;
-      await client.uploadFrom(probeLocal, fileName);
-      const probed = await httpProbe(fileName, stamp);
-      console.log(`login probe ${probed.url} status=${probed.status} match=${probed.match}`);
-      if (probed.match) docroot = (await client.pwd()).replace(/\/$/, "") || "/";
-    } catch (error) {
-      console.log(`login probe failed: ${error.message}`);
-    }
+    // Login pwd is / for the document-root account. Accept it only when the
+    // probe file is actually served from https://it.swisspro.site/.
+    if (probed.match) docroot = entered;
+  } catch (error) {
+    console.error(`Could not probe FTP_REMOTE_DIR=${configuredDir}: ${error.message}`);
+  } finally {
+    try { await client.remove(fileName); } catch { /* probe file may not exist */ }
     try { await client.cd(back); } catch { /* stay */ }
   }
 
   if (!docroot) {
-    console.error("No enterable FTP directory is the live document root.");
-    for (const message of errors) console.error(message);
+    console.error("HTTP probe did not confirm this FTP directory is the live document root. Refusing to upload.");
     process.exit(1);
   }
 
